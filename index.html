@@ -27,6 +27,7 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--nuit);color:var(--clair);font-family:var(--sans);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{display:block;max-width:100%}
 a{color:inherit}
+.nw,.v-m,.v-p,.v-f{white-space:nowrap}
 .wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
 .etroit{max-width:760px}
 .grain{position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.07;mix-blend-mode:overlay;
@@ -97,7 +98,7 @@ a{color:inherit}
 .pivot .detail{font-size:20px;max-width:30ch;margin:0;color:var(--clair)}
 
 /* ---------- Le don ---------- */
-.zone-don{background:linear-gradient(180deg,var(--nuit) 0 120px,var(--creme) 120px);padding:0 0 90px;color:var(--encre)}
+.zone-don{background:linear-gradient(180deg,var(--nuit) 0 120px,var(--creme) 120px);padding:0 0 40px;color:var(--encre)}
 .don{position:relative;background:var(--papier);border-radius:28px;box-shadow:0 40px 80px -40px rgba(11,16,24,.55),0 0 0 1px rgba(28,26,22,.06);padding:30px 22px 26px;display:grid;gap:30px;scroll-margin-top:24px}
 .don h2{font-family:var(--serif);font-weight:600;font-size:clamp(30px,6vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px}
 .don .chapo{margin:0;color:var(--encre2);font-size:17px}
@@ -150,7 +151,6 @@ a{color:inherit}
 
 /* Chiffres */
 .chiffres-z{background:var(--nuit2);padding:90px 0;position:relative;overflow:hidden}
-.chiffres-z::before{content:"";position:absolute;inset:auto -10% -60% -10%;height:120%;background:radial-gradient(50% 50% at 50% 50%,rgba(242,140,40,.12),transparent 70%);pointer-events:none}
 .chiffres-z .titre{color:#fff}
 .chiffres-z .chapo-l{color:var(--doux)}
 .chiffres{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;margin:44px 0 0;background:var(--trait);border-radius:22px;overflow:hidden;position:relative}
@@ -163,7 +163,7 @@ a{color:inherit}
 .portrait{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:4/5;max-height:560px;box-shadow:0 30px 60px -30px rgba(11,16,24,.5)}
 .portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
 .citation{font-family:var(--serif);font-style:italic;font-weight:400;font-variation-settings:"opsz" 96;font-size:clamp(30px,5.8vw,48px);line-height:1.12;letter-spacing:-.018em;margin:0;text-wrap:balance}
-.citation::before{content:"“";display:block;font-size:90px;line-height:.6;color:var(--braise);font-style:normal;margin:0 0 6px}
+.citation::before{content:"“";display:block;height:.5em;font-size:90px;line-height:1;color:var(--braise);font-style:normal;margin:0 0 4px}
 .auteur{margin:20px 0 0;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px;color:var(--encre2)}
 .verset{margin:34px 0 0;padding:20px 0 0;border-top:1px solid var(--trait-c);font-size:17px;color:var(--encre2)}
 .verset em{display:block;font-style:normal;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-top:6px;color:var(--braise-txt)}
@@ -285,7 +285,7 @@ details a{color:var(--braise-txt);font-weight:600}
     <div class="don rv" id="don">
       <div>
         <p class="etiquette" style="color:var(--braise-txt);margin-bottom:14px">Ton geste pour Noël</p>
-        <h2>Offre un colis bien-être</h2>
+        <h2>Offre un colis <span class="nw">bien-être</span></h2>
         <p class="chapo">Choisis ton montant. Chaque point s’allume pour une personne soutenue.</p>
         <div class="points" data-points aria-hidden="true"></div>
         <p class="points-leg"><span class="v-p">10 personnes</span> soutenues avec <span class="v-m">50 €</span></p>
@@ -384,7 +384,6 @@ details a{color:var(--braise-txt);font-weight:600}
       <div class="rv"><p class="a"><b>100 €</b>20 personnes</p><p class="r">te revient à<b>34 €</b></p></div>
       <div class="rv"><p class="a"><b>250 €</b>50 personnes</p><p class="r">te revient à<b>85 €</b></p></div>
     </div>
-    <p class="note rv">Pour compter sur 2026, le don doit être fait avant le 31 décembre.</p>
 
     <div class="faq rv">
       <h2 class="titre">Tes questions</h2>
@@ -399,7 +398,7 @@ details a{color:var(--braise-txt);font-weight:600}
 <section class="fin">
   <svg class="guirlande" data-guirlande viewBox="0 0 1200 74" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg>
   <div class="wrap">
-    <h2 class="titre rv">Les demandes affluent. Aide-nous à y répondre.</h2>
+    <h2 class="titre rv">Les demandes affluent. <span class="nw">Aide-nous</span> à y répondre.</h2>
     <p class="merci rv">Merci pour eux. Je prie pour toi.</p>
     <div class="rv"><button class="btn" type="button" data-cta>J’offre un colis · <span class="v-m">50 €</span></button>
       <p class="msg" aria-live="polite"></p>
@@ -484,7 +483,9 @@ details a{color:var(--braise-txt);font-weight:600}
     var barre = document.querySelector('[data-collant]'), heroVu = true, donVu = false;
     var maj = function(){ barre.classList.toggle('vu', !heroVu && !donVu); };
     new IntersectionObserver(function(es){ heroVu = es[0].isIntersecting; maj(); }, { threshold: .25 }).observe(document.querySelector('.hero'));
-    new IntersectionObserver(function(es){ donVu = es.some(function(e){ return e.isIntersecting; }); maj(); }).observe(document.getElementById('don'));
+    var vus = new Set();
+    var oDon = new IntersectionObserver(function(es){ es.forEach(function(e){ e.isIntersecting ? vus.add(e.target) : vus.delete(e.target); }); donVu = vus.size > 0; maj(); });
+    oDon.observe(document.getElementById('don')); oDon.observe(document.querySelector('.fin'));
   } else {
     document.querySelectorAll('.rv').forEach(function(el){ el.classList.add('in'); });
   }
