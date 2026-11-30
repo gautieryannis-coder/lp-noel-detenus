@@ -2,200 +2,441 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Noël des détenus — Prisons du Cœur</title>
-<meta name="description" content="Des prisons nous demandent une aide humanitaire. Pour Noël, offre un colis bien-être à des détenus. Reçu fiscal : 66 % de réduction d'impôt.">
+<meta name="description" content="Des prisons nous demandent une aide humanitaire. Pour Noël, offre un colis bien-être à des détenus. Reçu fiscal : 66 % de réduction d’impôt.">
 <meta name="robots" content="noindex">
-<!-- V2 (30/11 : le verset d’abord, sans culpabiliser, colis bien-être). V1 LOCALE, 30/11/2026 — À VALIDER PAR YANNIS. Pas en ligne. Une fois validée : /noel-detenus/ sur le site, paiement par /api/create-donation-checkout (source « noel-detenus »). -->
+<meta name="theme-color" content="#0b1018">
+<!-- V3 DESIGN (30/11 soir, Yannis : « la LP doit être plus belle »). Textes = V2 validée (le verset d’abord, sans culpabiliser, colis bien-être).
+     Aperçu : GitHub Pages (lp-noel-detenus). Sur le site : /noel-detenus/, paiement par /api/create-donation-checkout (source « noel-detenus »).
+     Le paiement ne s’ouvre QUE sur yannisgautier.com. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#070a0f;--panel:#0d131d;--ink:#fbf7ee;--muted:#b6bfca;--soft:#7c8794;--gold:#e0bd5a;--gold-soft:rgba(224,189,90,.12);--line:rgba(255,255,255,.12)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-size:17px;line-height:1.6}
+:root{
+  --nuit:#0b1018;--nuit2:#111925;
+  --creme:#f6f0e5;--papier:#fffaf1;--encre:#1c1a16;--encre2:#55504a;
+  --braise:#f28c28;--braise2:#ffb054;--braise-txt:#b3501a;--lueur:#ffd58a;
+  --clair:#f4efe6;--doux:#a7b0bc;--trait:rgba(255,255,255,.12);--trait-c:rgba(28,26,22,.12);
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;--sans:"Figtree",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+  --r:20px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--nuit);color:var(--clair);font-family:var(--sans);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
 a{color:inherit}
-.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0;font-size:14px;color:var(--muted)}
-.top b{color:var(--ink);letter-spacing:.06em;font-weight:600}
-.hero{position:relative;padding:56px 0 64px;overflow:hidden;background:linear-gradient(90deg,rgba(7,10,15,.94) 0%,rgba(7,10,15,.86) 48%,rgba(7,10,15,.55) 100%),url("photos/cour-page.jpg") center 62%/cover no-repeat}
-.hero .wrap{position:relative}
-.photo-note{font-size:12px;color:var(--soft);margin:18px 0 0}
-.hero:before{content:"";position:absolute;inset:-20% -10% auto auto;width:620px;height:620px;background:radial-gradient(circle,rgba(224,189,90,.22),rgba(224,189,90,0) 62%);pointer-events:none}
-.sur{font-size:13px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin:0 0 18px}
-h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:clamp(32px,5vw,52px);line-height:1.1;margin:0 0 10px;max-width:18ch}
-.ref{color:var(--gold);font-size:15px;margin:0 0 24px}.lead.fort{color:var(--ink);font-weight:600}
-.lead{font-size:clamp(18px,2.2vw,20px);color:var(--muted);max-width:44ch;margin:0 0 18px}
-.grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:start}
-.don{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px}
-.don h2{font-size:15px;font-weight:600;margin:0 0 14px;color:var(--muted)}
-.montants{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 14px}
-.montants button{font:inherit;font-weight:700;font-size:18px;padding:13px 0;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
-.montants button[aria-pressed="true"]{background:var(--gold);color:#14110a;border-color:var(--gold)}
-.impact{margin:0 0 4px;font-size:16px}.impact b{color:var(--gold)}
-.fisc{margin:0 0 18px;font-size:14px;color:var(--soft)}
-.cta{display:block;width:100%;font:inherit;font-weight:700;font-size:18px;padding:17px;border:0;border-radius:14px;background:var(--gold);color:#14110a;cursor:pointer;text-align:center;text-decoration:none}
-.cta:hover{filter:brightness(1.06)}
-.rassure{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--soft);margin:14px 0 0;padding:0;list-style:none}
-.msg{min-height:20px;font-size:14px;color:var(--gold);margin:10px 0 0}
-section{padding:64px 0;border-top:1px solid var(--line)}
-h2.t{font-family:Georgia,"Times New Roman",serif;font-size:clamp(28px,4vw,40px);line-height:1.15;margin:0 0 14px}
-.chapo{color:var(--muted);max-width:52ch;margin:0 0 34px}
-.video{aspect-ratio:9/16;max-width:340px;margin-left:auto;margin-right:auto;border:2px dashed rgba(224,189,90,.5);border-radius:18px;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;color:var(--gold);background:var(--gold-soft);font-size:16px}
-.cartes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.carte{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px}
-.carte .n{font-size:13px;letter-spacing:.2em;color:var(--gold);margin:0 0 10px}
-.carte h3{font-size:21px;margin:0 0 8px}.carte p{margin:0;color:var(--muted);font-size:16px}
-.chiffres{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;text-align:center}
-.chiffres b{display:block;font-family:Georgia,serif;font-size:clamp(32px,4.4vw,46px);color:var(--gold);line-height:1.1}
-.chiffres span{font-size:14px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
-.temoin{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
-blockquote{margin:0;font-family:Georgia,serif;font-size:clamp(24px,3.2vw,32px);line-height:1.3}
-blockquote footer{font-family:Inter,sans-serif;font-size:15px;color:var(--gold);margin-top:14px}
-.verset{border-left:3px solid var(--gold);padding:6px 0 6px 20px;color:var(--muted);font-size:19px}
-.verset em{display:block;font-style:normal;font-size:14px;color:var(--soft);margin-top:6px}
-table{width:100%;border-collapse:collapse;font-size:16px}
-td,th{padding:12px 8px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--soft);font-weight:500;font-size:14px}
-td:last-child,th:last-child{text-align:right}td b{color:var(--gold)}
-details{border-bottom:1px solid var(--line);padding:16px 0}summary{cursor:pointer;font-weight:600;font-size:18px}
-details p{color:var(--muted);margin:10px 0 0}
-.fin{text-align:center}.fin .don{max-width:520px;margin:0 auto;text-align:left}
-footer.pied{padding:40px 0 60px;color:var(--soft);font-size:13px;text-align:center}
-@media (max-width:820px){
-  .grid,.temoin{grid-template-columns:1fr;gap:28px}
-  .cartes{grid-template-columns:1fr}
-  .chiffres{grid-template-columns:repeat(2,1fr);gap:24px 12px}
-  .hero{padding:28px 0 44px;background:linear-gradient(180deg,rgba(7,10,15,.80),rgba(7,10,15,.93) 45%,rgba(7,10,15,.97)),url("photos/cour-page.jpg") center top/cover no-repeat}
-  section{padding:48px 0}
-  .wrap{padding:0 16px}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
+.etroit{max-width:760px}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.07;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ---------- Haut ---------- */
+.top{position:absolute;top:0;left:0;right:0;z-index:20;padding:18px 0}
+.top .wrap{display:flex;justify-content:space-between;align-items:center}
+.marque{font-weight:700;letter-spacing:.18em;font-size:13px}
+.top span{font-size:13px;color:rgba(244,239,230,.75);letter-spacing:.04em}
+
+/* ---------- Ouverture : la porte s’ouvre ---------- */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.hero .photo{position:absolute;inset:0;z-index:-3}
+.hero .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 62%;filter:saturate(.62) contrast(1.06) brightness(.78) sepia(.12);transform:scale(1.08);animation:respire 14s ease-out forwards}
+@keyframes respire{to{transform:scale(1)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;
+  background:linear-gradient(180deg,rgba(11,16,24,.55) 0%,rgba(11,16,24,.28) 26%,rgba(11,16,24,.62) 52%,rgba(11,16,24,.97) 86%,var(--nuit) 100%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;
+  background:radial-gradient(60% 45% at 50% 38%,rgba(255,196,110,.28),transparent 70%);animation:allume 2.6s 1.1s ease forwards}
+@keyframes allume{to{opacity:1}}
+.barreaux{position:absolute;inset:0;z-index:5;display:flex;pointer-events:none}
+.barreaux i{flex:1;
+  background:repeating-linear-gradient(90deg,transparent 0 calc(100%/7 - 7px),#05080d calc(100%/7 - 7px) calc(100%/7 - 5px),#2a3442 calc(100%/7 - 5px) calc(100%/7 - 3px),#05080d calc(100%/7 - 3px) calc(100%/7));
+  animation:ouvre-g 2.1s .55s cubic-bezier(.75,0,.2,1) forwards}
+.barreaux i+i{animation-name:ouvre-d}
+@keyframes ouvre-g{to{transform:translateX(-102%);opacity:0}}
+@keyframes ouvre-d{to{transform:translateX(102%);opacity:0}}
+.hero .contenu{position:relative;z-index:6;padding:120px 20px calc(56px + env(safe-area-inset-bottom))}
+.pastille{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--lueur);margin:0 0 22px}
+.pastille::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--braise);box-shadow:0 0 0 4px rgba(242,140,40,.18),0 0 18px 4px rgba(242,140,40,.55);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(242,140,40,.08),0 0 26px 8px rgba(242,140,40,.35)}}
+.hero h1{font-family:var(--serif);font-weight:400;font-style:italic;font-variation-settings:"opsz" 144;font-size:clamp(42px,10.5vw,96px);line-height:1.02;letter-spacing:-.02em;margin:0;max-width:15ch;text-wrap:balance;color:#fffaf1}
+.hero h1 em{font-style:italic;color:var(--braise2)}
+.signe{display:flex;align-items:center;gap:12px;margin:22px 0 0;font-size:15px;color:rgba(244,239,230,.82);letter-spacing:.02em}
+.signe::before{content:"";width:34px;height:1px;background:var(--braise)}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin:36px 0 0}
+.btn{appearance:none;border:0;cursor:pointer;font:inherit;font-weight:700;font-size:17px;letter-spacing:.01em;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  background:var(--braise);color:#1a0f05;padding:18px 28px;border-radius:999px;box-shadow:0 10px 30px -8px rgba(242,140,40,.65),inset 0 -2px 0 rgba(0,0,0,.12);transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{background:var(--braise2);transform:translateY(-2px);box-shadow:0 16px 36px -10px rgba(242,140,40,.75)}
+.btn:focus-visible,.montants button:focus-visible,summary:focus-visible,.lien:focus-visible{outline:3px solid var(--lueur);outline-offset:3px}
+.btn svg{width:18px;height:18px}
+.lien{color:rgba(244,239,230,.85);font-weight:600;font-size:16px;text-decoration:none;border-bottom:1px solid rgba(244,239,230,.35);padding-bottom:2px}
+.lien:hover{color:#fff;border-color:var(--braise)}
+.sous-cta{margin:16px 0 0;font-size:14.5px;color:rgba(244,239,230,.7)}
+.sous-cta b{color:#fff;font-weight:600}
+.legende{position:absolute;right:20px;bottom:18px;z-index:6;margin:0;font-size:11.5px;letter-spacing:.06em;color:rgba(244,239,230,.5)}
+.entre{opacity:0;transform:translateY(18px);animation:entre .9s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes entre{to{opacity:1;transform:none}}
+
+/* ---------- Guirlande ---------- */
+.guirlande{display:block;width:100%;height:74px;overflow:visible}
+.guirlande .fil{fill:none;stroke:#3b3427;stroke-width:2}
+.guirlande .ampoule{animation:scintille 3.2s ease-in-out infinite}
+@keyframes scintille{0%,100%{opacity:1}45%{opacity:.45}55%{opacity:.9}}
+
+/* ---------- Ce qu’ils vivent ---------- */
+.vivent{position:relative;padding:10px 0 110px;background:var(--nuit)}
+.etiquette{font-size:12.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--braise);margin:0 0 26px}
+.recit p{font-family:var(--serif);font-weight:400;font-variation-settings:"opsz" 72;font-size:clamp(27px,5.6vw,46px);line-height:1.16;letter-spacing:-.012em;margin:0 0 .55em;color:#f7f1e6;text-wrap:balance}
+.recit p.court{color:var(--doux)}
+.recit p strong{font-weight:600;color:#fff}
+.recit .chaud{color:var(--lueur);font-style:italic}
+.pivot{margin:64px 0 0;padding:34px 0 0;border-top:1px solid var(--trait)}
+.pivot .rappel{font-size:19px;color:var(--doux);margin:0 0 14px}
+.pivot .appel{font-family:var(--serif);font-size:clamp(40px,9vw,78px);line-height:1;letter-spacing:-.025em;margin:0 0 18px;color:#fff;font-weight:400}
+.pivot .appel em{color:var(--braise2)}
+.pivot .detail{font-size:20px;max-width:30ch;margin:0;color:var(--clair)}
+
+/* ---------- Le don ---------- */
+.zone-don{background:linear-gradient(180deg,var(--nuit) 0 120px,var(--creme) 120px);padding:0 0 90px;color:var(--encre)}
+.don{position:relative;background:var(--papier);border-radius:28px;box-shadow:0 40px 80px -40px rgba(11,16,24,.55),0 0 0 1px rgba(28,26,22,.06);padding:30px 22px 26px;display:grid;gap:30px;scroll-margin-top:24px}
+.don h2{font-family:var(--serif);font-weight:600;font-size:clamp(30px,6vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px}
+.don .chapo{margin:0;color:var(--encre2);font-size:17px}
+.points{margin:22px 0 0;display:grid;grid-template-columns:repeat(10,1fr);gap:7px;max-width:330px}
+.points i{aspect-ratio:1;border-radius:50%;background:#e7dfd2;transition:background .35s,box-shadow .35s,transform .35s}
+.points i.on{background:var(--braise);box-shadow:0 0 10px 1px rgba(242,140,40,.45);transform:scale(1.06)}
+.points-leg{font-size:13.5px;color:var(--encre2);margin:10px 0 0}
+.montants{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.montants button{appearance:none;cursor:pointer;font:inherit;text-align:left;background:#fff;border:1.5px solid var(--trait-c);border-radius:16px;padding:14px 16px;color:var(--encre);transition:border-color .2s,background .2s,transform .15s}
+.montants button:hover{border-color:rgba(242,140,40,.6)}
+.montants button b{display:block;font-family:var(--serif);font-size:30px;font-weight:600;line-height:1.1;letter-spacing:-.01em}
+.montants button span{font-size:14px;color:var(--encre2)}
+.montants button[aria-pressed="true"]{background:#fff4e6;border-color:var(--braise);box-shadow:0 0 0 3px rgba(242,140,40,.18)}
+.montants button[aria-pressed="true"] b{color:var(--braise-txt)}
+.resume{margin:18px 0 0;padding:16px 18px;border-radius:16px;background:var(--creme);font-size:17px}
+.resume p{margin:0}
+.resume p+p{margin-top:4px;color:var(--encre2);font-size:15.5px}
+.resume b{font-weight:700}
+.resume .v-f{font-weight:700;color:var(--braise-txt)}
+.don .btn{width:100%;margin:16px 0 0;font-size:18px;padding:20px 24px}
+.msg{min-height:22px;margin:10px 0 0;font-size:14.5px;color:var(--braise-txt);text-align:center}
+.fin .msg{color:var(--lueur)}
+.rassure{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;font-size:13.5px;color:var(--encre2)}
+.rassure li{display:flex;align-items:center;gap:6px}
+.rassure svg{width:15px;height:15px;color:var(--braise-txt)}
+
+/* ---------- Sections claires ---------- */
+.clair{background:var(--creme);color:var(--encre);padding:90px 0}
+.clair .etiquette{color:var(--braise-txt)}
+.titre{font-family:var(--serif);font-weight:600;font-size:clamp(32px,6.4vw,54px);line-height:1.04;letter-spacing:-.022em;margin:0 0 16px;text-wrap:balance}
+.chapo-l{font-size:19px;color:var(--encre2);max-width:56ch;margin:0}
+
+/* Vidéo */
+.video-zone{display:grid;gap:34px;align-items:center}
+.telephone{position:relative;width:min(100%,320px);aspect-ratio:9/16;margin:0 auto;border-radius:34px;padding:10px;background:#0f1520;box-shadow:0 40px 70px -30px rgba(11,16,24,.6),0 0 0 1px rgba(0,0,0,.2)}
+.ecran{position:relative;width:100%;height:100%;border-radius:26px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:22px;color:#f4efe6;
+  background:radial-gradient(80% 50% at 50% 30%,rgba(242,140,40,.32),transparent 70%),linear-gradient(180deg,#1a2230,#0b1018)}
+.lecture{width:74px;height:74px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.lecture svg{width:26px;height:26px;margin-left:4px}
+.ecran p{margin:0;font-size:14px;line-height:1.45;color:rgba(244,239,230,.82)}
+.ecran p b{display:block;font-family:var(--serif);font-weight:400;font-style:italic;font-size:22px;color:#fff;margin-bottom:4px}
+
+/* Ce que ton don devient */
+.dons4{display:grid;gap:14px;margin:40px 0 0}
+.d4{background:var(--papier);border-radius:var(--r);padding:24px 22px;box-shadow:0 1px 0 rgba(28,26,22,.06);display:grid;grid-template-columns:52px 1fr;gap:16px;align-items:start}
+.d4 .ico{width:52px;height:52px;border-radius:16px;background:#fff1df;display:grid;place-items:center;color:var(--braise-txt)}
+.d4 .ico svg{width:28px;height:28px}
+.d4 h3{font-family:var(--serif);font-weight:600;font-size:23px;line-height:1.15;margin:2px 0 6px;letter-spacing:-.01em}
+.d4 p{margin:0;color:var(--encre2);font-size:16.5px}
+
+/* Chiffres */
+.chiffres-z{background:var(--nuit2);padding:90px 0;position:relative;overflow:hidden}
+.chiffres-z::before{content:"";position:absolute;inset:auto -10% -60% -10%;height:120%;background:radial-gradient(50% 50% at 50% 50%,rgba(242,140,40,.12),transparent 70%);pointer-events:none}
+.chiffres-z .titre{color:#fff}
+.chiffres-z .chapo-l{color:var(--doux)}
+.chiffres{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;margin:44px 0 0;background:var(--trait);border-radius:22px;overflow:hidden;position:relative}
+.chiffres div{background:var(--nuit2);padding:26px 18px}
+.chiffres b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(34px,8vw,60px);line-height:1;letter-spacing:-.03em;color:var(--lueur);white-space:nowrap}
+.chiffres span{display:block;margin-top:10px;font-size:15px;color:var(--clair)}
+
+/* Témoignage */
+.temoin{display:grid;gap:34px;align-items:center}
+.portrait{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:4/5;max-height:560px;box-shadow:0 30px 60px -30px rgba(11,16,24,.5)}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.citation{font-family:var(--serif);font-style:italic;font-weight:400;font-variation-settings:"opsz" 96;font-size:clamp(30px,5.8vw,48px);line-height:1.12;letter-spacing:-.018em;margin:0;text-wrap:balance}
+.citation::before{content:"“";display:block;font-size:90px;line-height:.6;color:var(--braise);font-style:normal;margin:0 0 6px}
+.auteur{margin:20px 0 0;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px;color:var(--encre2)}
+.verset{margin:34px 0 0;padding:20px 0 0;border-top:1px solid var(--trait-c);font-size:17px;color:var(--encre2)}
+.verset em{display:block;font-style:normal;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-top:6px;color:var(--braise-txt)}
+
+/* Impôts */
+.fisc-l{display:grid;gap:10px;margin:36px 0 0}
+.fisc-l div{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;background:var(--papier);border-radius:16px;padding:16px 20px}
+.fisc-l p{margin:0}
+.fisc-l .a{font-size:16px;color:var(--encre2)}
+.fisc-l .a b{font-family:var(--serif);font-size:24px;color:var(--encre);font-weight:600;margin-right:8px}
+.fisc-l .r{text-align:right;font-size:13px;color:var(--encre2)}
+.fisc-l .r b{display:block;font-family:var(--serif);font-size:26px;color:var(--braise-txt);font-weight:600;line-height:1.1}
+.note{margin:16px 0 0;font-size:14.5px;color:var(--encre2)}
+
+/* Questions */
+.faq{margin:64px 0 0;border-top:1px solid var(--trait-c)}
+.faq .titre{font-size:clamp(28px,5vw,40px);margin:30px 0 6px}
+details{border-bottom:1px solid var(--trait-c)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 2px;font-weight:600;font-size:18px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:26px;height:26px;border-radius:50%;background:#fff1df url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b3501a' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E") center/14px no-repeat;transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0 0 20px;color:var(--encre2);font-size:17px;max-width:62ch}
+details a{color:var(--braise-txt);font-weight:600}
+
+/* Fin */
+.fin{background:var(--nuit);padding:20px 0 120px;text-align:center}
+.fin .titre{color:#fff;max-width:16ch;margin:34px auto 18px}
+.fin .merci{font-family:var(--serif);font-style:italic;font-size:24px;color:var(--lueur);margin:0 0 34px}
+.fin .btn{font-size:18px}
+.fin .sous-cta{margin-top:10px}
+.fin .lien{font-size:14.5px}
+.signature{margin:56px 0 0;font-family:var(--serif);font-style:italic;font-size:34px;color:#fff}
+.signature small{display:block;font-family:var(--sans);font-style:normal;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--doux);margin-top:6px}
+.pied{background:#070a10;color:#7f8996;font-size:13.5px;text-align:center;padding:28px 20px calc(96px + env(safe-area-inset-bottom))}
+.pied a{color:#c9d0d8}
+
+/* Barre d’action collante (téléphone) */
+.collant{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:50;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  background:rgba(13,19,29,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:8px 8px 8px 20px;
+  transform:translateY(140%);transition:transform .45s cubic-bezier(.2,.7,.2,1);box-shadow:0 20px 40px -16px rgba(0,0,0,.6)}
+.collant.vu{transform:none}
+.collant p{margin:0;font-size:14px;color:var(--doux);line-height:1.25}
+.collant p b{display:block;color:#fff;font-size:15.5px}
+.collant .btn{padding:13px 20px;font-size:15.5px;box-shadow:none}
+
+/* Apparitions */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+/* ---------- Grands écrans ---------- */
+@media (min-width:720px){
+  .wrap{padding:0 36px}
+  .hero .contenu{padding-left:36px;padding-right:36px}
+  .montants{grid-template-columns:repeat(4,1fr)}
+  .dons4{grid-template-columns:1fr 1fr}
+  .chiffres{grid-template-columns:repeat(4,1fr)}
+  .chiffres div{padding:34px 26px}
+  .fisc-l{grid-template-columns:1fr 1fr}
+}
+@media (min-width:960px){
+  .hero .contenu{padding-bottom:84px}
+  .don{grid-template-columns:1fr 1.1fr;padding:48px 48px 40px;gap:48px;align-items:start}
+  .video-zone{grid-template-columns:1fr 360px;gap:70px}
+  .temoin{grid-template-columns:.9fr 1.1fr;gap:70px}
+  .collant{display:none}
+  .pied{padding-bottom:28px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}
+  .rv{opacity:1;transform:none}
+  html{scroll-behavior:auto}
 }
 </style>
 </head>
 <body>
-<div class="wrap top"><b>YANNIS GAUTIER</b><span>Prisons du Cœur</span></div>
+<div class="grain" aria-hidden="true"></div>
+
+<div class="top"><div class="wrap"><span class="marque">YANNIS GAUTIER</span><span>Prisons du Cœur</span></div></div>
 
 <header class="hero">
-  <div class="wrap grid">
-    <div>
-      <p class="sur">Prisons du Cœur · Noël 2026</p>
-      <h1>« J’étais en prison, et vous êtes venus vers moi. »</h1>
-      <p class="ref">Jésus, Matthieu 25.36</p>
-      <p class="lead">Aujourd’hui, des centaines de personnes sont enfermées. Des hommes, des femmes, et même des enfants. Pas de visite, pas de cadeau, parfois pas de quoi manger à leur faim. Dehors, les rues s’illuminent pour les fêtes. Eux restent laissés pour compte, littéralement privés de tout.</p>
-      <p class="lead">Plusieurs prisons nous demandent une aide humanitaire.</p>
-      <p class="lead fort">Nous avons besoin de toi pour leur offrir un colis bien-être : nourriture, hygiène, réconfort.</p>
-      <p class="photo-note">Prisons du Cœur, sur le terrain.</p>
+  <div class="photo"><img src="photos/cour-page.jpg" srcset="photos/cour-1000.jpg 1000w, photos/cour-page.jpg 1800w" sizes="100vw" alt="Une cour de prison, des centaines de détenus assis au soleil, lors d’une visite de Prisons du Cœur." fetchpriority="high"></div>
+  <div class="barreaux" aria-hidden="true"><i></i><i></i></div>
+  <div class="wrap contenu">
+    <p class="pastille entre" style="animation-delay:1.5s">Noël 2026 · Prisons du Cœur</p>
+    <h1 class="entre" style="animation-delay:1.7s">«&nbsp;J’étais en prison, et <em>vous êtes venus</em> vers moi.&nbsp;»</h1>
+    <p class="signe entre" style="animation-delay:1.95s">Jésus, Matthieu 25.36</p>
+    <div class="actions entre" style="animation-delay:2.15s">
+      <a class="btn" href="#don">J’offre un colis bien-être
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+      <a class="lien" href="#message">Le message de Yannis</a>
     </div>
-    <div class="don" id="don">
-      <h2>Je choisis mon don</h2>
-      <div class="montants" role="group" aria-label="Montant du don">
-        <button type="button" data-m="20">20 €</button>
-        <button type="button" data-m="50" aria-pressed="true">50 €</button>
-        <button type="button" data-m="100">100 €</button>
-        <button type="button" data-m="250">250 €</button>
-      </div>
-      <p class="impact">Avec <b class="v-m">50 €</b>, tu soutiens <b class="v-p">10 personnes</b>.</p>
-      <p class="fisc">Après réduction d’impôt, il te revient à <span class="v-f">17 €</span>.</p>
-      <button class="cta" type="button" data-cta>J’offre un colis bien-être</button>
-      <p class="msg" aria-live="polite"></p>
-      <ul class="rassure"><li>Paiement sécurisé par Stripe</li><li>Reçu fiscal par mail</li><li>66 % déductibles</li></ul>
-    </div>
+    <p class="sous-cta entre" style="animation-delay:2.3s"><b>50 € soulagent 10 personnes</b> · environ 17 € après impôts</p>
   </div>
+  <p class="legende">Prisons du Cœur, sur le terrain</p>
 </header>
 
-<section>
-  <div class="wrap">
-    <h2 class="t">Mon message pour ce Noël</h2>
-    <div class="video">[ Ta vidéo de Noël pour les détenus, tournée le 1/12.<br>Je la pose ici dès que tu me l’envoies. ]</div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <h2 class="t">Ce que ton don devient</h2>
-    <p class="chapo">Avec Prisons du Cœur, l’équipe entre dans les prisons avec des colis, des ressources, et du temps pour écouter.</p>
-    <div class="cartes">
-      <div class="carte"><p class="n">01</p><h3>Un colis bien-être</h3><p>Des repas, des produits d’hygiène et des vêtements, pour les détenus et leurs familles.</p></div>
-      <div class="carte"><p class="n">02</p><h3>Une Bible</h3><p>Des Bibles et mes livres offerts, pour nourrir la foi derrière les barreaux.</p></div>
-      <div class="carte"><p class="n">03</p><h3>Une présence</h3><p>Des visites régulières, de l’écoute, de la prière, et un soutien aux aumôneries.</p></div>
+<section class="vivent" aria-labelledby="t-vivent">
+  <svg class="guirlande" data-guirlande viewBox="0 0 1200 74" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg>
+  <div class="wrap etroit">
+    <p class="etiquette" id="t-vivent">Aujourd’hui</p>
+    <div class="recit">
+      <p class="rv">Des centaines de personnes sont enfermées.</p>
+      <p class="rv"><strong>Des hommes, des femmes, et même des enfants.</strong></p>
+      <p class="rv court">Pas de visite. Pas de cadeau.<br>Parfois, pas de quoi manger à leur faim.</p>
+      <p class="rv"><span class="chaud">Dehors, les rues s’illuminent pour les fêtes.</span></p>
+      <p class="rv">Eux restent laissés pour compte, littéralement privés de tout.</p>
+    </div>
+    <div class="pivot rv">
+      <p class="rappel">Ces mots de Jésus, nous voulons nous en souvenir. Et les vivre.<br>En ce moment, plusieurs prisons nous demandent une aide humanitaire.</p>
+      <p class="appel">Nous avons <em>besoin de toi.</em></p>
+      <p class="detail">Pour leur offrir un colis bien-être&nbsp;: nourriture, hygiène, réconfort.</p>
     </div>
   </div>
 </section>
 
-<section>
+<section class="zone-don">
   <div class="wrap">
-    <h2 class="t">Depuis 2019</h2>
-    <p class="chapo">Des milliers de kilomètres parcourus pour apporter espérance et dignité aux détenus : femmes, hommes et jeunes.</p>
-    <div class="chiffres">
-      <div><b>10 000+</b><span>détenus touchés</span></div>
-      <div><b>5 000+</b><span>Bibles distribuées</span></div>
-      <div><b>3 000+</b><span>colis alimentaires</span></div>
-      <div><b>50+</b><span>prisons visitées</span></div>
+    <div class="don rv" id="don">
+      <div>
+        <p class="etiquette" style="color:var(--braise-txt);margin-bottom:14px">Ton geste pour Noël</p>
+        <h2>Offre un colis bien-être</h2>
+        <p class="chapo">Choisis ton montant. Chaque point s’allume pour une personne soutenue.</p>
+        <div class="points" data-points aria-hidden="true"></div>
+        <p class="points-leg"><span class="v-p">10 personnes</span> soutenues avec <span class="v-m">50 €</span></p>
+      </div>
+      <div>
+        <div class="montants" role="group" aria-label="Montant du don">
+          <button type="button" data-m="20"><b>20 €</b><span>4 personnes</span></button>
+          <button type="button" data-m="50" aria-pressed="true"><b>50 €</b><span>10 personnes</span></button>
+          <button type="button" data-m="100"><b>100 €</b><span>20 personnes</span></button>
+          <button type="button" data-m="250"><b>250 €</b><span>50 personnes</span></button>
+        </div>
+        <div class="resume" aria-live="polite">
+          <p>Avec <b class="v-m">50 €</b>, tu soutiens <b class="v-p">10 personnes</b>.</p>
+          <p>Après réduction d’impôt, il ne te revient qu’à <span class="v-f">17 €</span>.</p>
+        </div>
+        <button class="btn" type="button" data-cta>J’offre un colis bien-être</button>
+        <p class="msg" aria-live="polite"></p>
+        <ul class="rassure">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Paiement sécurisé par Stripe</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>Reçu fiscal par mail</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5"/><circle cx="7" cy="7" r="2.2"/><circle cx="17" cy="17" r="2.2"/></svg>66 % déductibles</li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
 
-<section>
+<section class="clair" id="message" style="padding-top:20px">
+  <div class="wrap video-zone">
+    <div class="rv">
+      <p class="etiquette">En vidéo</p>
+      <h2 class="titre">Mon message pour ce Noël</h2>
+      <p class="chapo-l">J’ai connu les barreaux. Une Bible m’y a rejoint. Aujourd’hui, nous y retournons, les mains pleines.</p>
+    </div>
+    <div class="telephone rv">
+      <div class="ecran">
+        <div class="lecture"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></div>
+        <p><b>Ta vidéo, ici.</b>Tournée le 1/12. Je la pose dès que tu me l’envoies.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="clair" style="padding-top:10px" aria-labelledby="t-devient">
+  <div class="wrap">
+    <p class="etiquette rv">Ce que ton don devient</p>
+    <h2 class="titre rv" id="t-devient">Un colis, une Bible, une présence.</h2>
+    <p class="chapo-l rv">Avec Prisons du Cœur, l’équipe entre dans les prisons avec des colis, des ressources, et du temps pour écouter.</p>
+    <div class="dons4">
+      <div class="d4 rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18a9 9 0 0 1-18 0z"/><path d="M8 7c0-1.5 1-1.5 1-3M12 7c0-1.5 1-1.5 1-3M16 7c0-1.5 1-1.5 1-3"/></svg></div>
+        <div><h3>Des repas</h3><p>De la nourriture et des produits essentiels, pour les détenus et leurs familles.</p></div></div>
+      <div class="d4 rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 4 6l2 3 2-1v13h8V8l2 1 2-3-4-3c0 1.7-1.8 3-4 3S8 4.7 8 3z"/></svg></div>
+        <div><h3>Hygiène et vêtements</h3><p>L’indispensable pour la dignité de chaque jour, là où il manque.</p></div></div>
+      <div class="d4 rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5c-.8 0-1.5-.7-1.5-1.5zM20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5z"/></svg></div>
+        <div><h3>La Parole</h3><p>Des Bibles et mes livres offerts, pour nourrir la foi derrière les murs.</p></div></div>
+      <div class="d4 rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div>
+        <div><h3>Une présence</h3><p>Des visites, de l’écoute, de la prière, et un soutien aux aumôneries.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="chiffres-z" aria-labelledby="t-chiffres">
+  <div class="wrap">
+    <p class="etiquette rv">Depuis 2019</p>
+    <h2 class="titre rv" id="t-chiffres">Ils n’ont pas été oubliés.</h2>
+    <p class="chapo-l rv">Des milliers de kilomètres parcourus pour apporter espérance et dignité aux détenus&nbsp;: femmes, hommes et jeunes.</p>
+    <div class="chiffres rv">
+      <div><b data-compte="10000">10&#8239;000+</b><span>détenus touchés</span></div>
+      <div><b data-compte="5000">5&#8239;000+</b><span>Bibles distribuées</span></div>
+      <div><b data-compte="3000">3&#8239;000+</b><span>colis alimentaires</span></div>
+      <div><b data-compte="50">50+</b><span>prisons visitées</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="clair">
   <div class="wrap temoin">
-    <blockquote>« La Bible qui m’a rejoint en prison, nous l’offrons aujourd’hui à des détenus. »<footer>Yannis Gautier</footer></blockquote>
-    <p class="verset">« Souvenez-vous des prisonniers, comme si vous étiez aussi prisonniers. »<em>Hébreux 13.3</em></p>
+    <div class="portrait rv"><img src="photos/yannis.jpg" alt="Yannis Gautier" loading="lazy"></div>
+    <div class="rv">
+      <p class="etiquette">Pourquoi j’y retourne</p>
+      <blockquote class="citation">La Bible qui m’a rejoint en prison, nous l’offrons aujourd’hui à des détenus.</blockquote>
+      <p class="auteur">Yannis Gautier</p>
+      <p class="verset">«&nbsp;Souvenez-vous des prisonniers, comme si vous étiez aussi prisonniers.&nbsp;»<em>Hébreux 13.3</em></p>
+    </div>
   </div>
 </section>
 
-<section>
+<section class="clair" style="padding-top:0" aria-labelledby="t-fisc">
   <div class="wrap">
-    <h2 class="t">Ton don compte pour tes impôts 2026</h2>
-    <p class="chapo">En France, ton don ouvre droit à une réduction d’impôt de 66 %, dans la limite de 20 % de ton revenu imposable. Pour 2026, il doit être fait avant le 31 décembre.</p>
-    <table>
-      <tr><th>Ton don</th><th>Personnes soutenues</th><th>Il te revient à</th></tr>
-      <tr><td>20 €</td><td>4</td><td><b>6,80 €</b></td></tr>
-      <tr><td>50 €</td><td>10</td><td><b>17 €</b></td></tr>
-      <tr><td>100 €</td><td>20</td><td><b>34 €</b></td></tr>
-      <tr><td>250 €</td><td>50</td><td><b>85 €</b></td></tr>
-    </table>
-  </div>
-</section>
+    <p class="etiquette rv">Avant le 31 décembre</p>
+    <h2 class="titre rv" id="t-fisc">Ton don compte aussi pour tes impôts 2026.</h2>
+    <p class="chapo-l rv">En France, ton don ouvre droit à une réduction d’impôt de 66&nbsp;%, dans la limite de 20&nbsp;% de ton revenu imposable.</p>
+    <div class="fisc-l">
+      <div class="rv"><p class="a"><b>20 €</b>4 personnes</p><p class="r">te revient à<b>6,80 €</b></p></div>
+      <div class="rv"><p class="a"><b>50 €</b>10 personnes</p><p class="r">te revient à<b>17 €</b></p></div>
+      <div class="rv"><p class="a"><b>100 €</b>20 personnes</p><p class="r">te revient à<b>34 €</b></p></div>
+      <div class="rv"><p class="a"><b>250 €</b>50 personnes</p><p class="r">te revient à<b>85 €</b></p></div>
+    </div>
+    <p class="note rv">Pour compter sur 2026, le don doit être fait avant le 31 décembre.</p>
 
-<section>
-  <div class="wrap">
-    <h2 class="t">Tes questions</h2>
-    <details><summary>Où va mon don ?</summary><p>À l’Association GAP, pour les actions Prisons du Cœur : Bibles et livres offerts, colis, visites et soutien aux aumôneries.</p></details>
-    <details><summary>Vais-je recevoir un reçu fiscal ?</summary><p>Oui. Pour un paiement par carte, il t’est envoyé par mail.</p></details>
-    <details><summary>Puis-je donner chaque mois ?</summary><p>Oui. Le don mensuel se choisit sur la page <a href="https://www.yannisgautier.com/faire-un-don/">Faire un don</a>.</p></details>
-    <details><summary>Le paiement est-il sécurisé ?</summary><p>Oui. Le paiement passe par Stripe. Tes données bancaires ne passent jamais par notre site.</p></details>
+    <div class="faq rv">
+      <h2 class="titre">Tes questions</h2>
+      <details><summary>Où va mon don ?</summary><p>À l’Association GAP, pour les actions Prisons du Cœur&nbsp;: Bibles et livres offerts, colis, visites et soutien aux aumôneries.</p></details>
+      <details><summary>Vais-je recevoir un reçu fiscal ?</summary><p>Oui. Pour un paiement par carte, il t’est envoyé par mail.</p></details>
+      <details><summary>Puis-je donner chaque mois ?</summary><p>Oui. Le don mensuel se choisit sur la page <a href="https://www.yannisgautier.com/faire-un-don/">Faire un don</a>.</p></details>
+      <details><summary>Le paiement est-il sécurisé ?</summary><p>Oui. Le paiement passe par Stripe. Tes données bancaires ne passent jamais par notre site.</p></details>
+    </div>
   </div>
 </section>
 
 <section class="fin">
+  <svg class="guirlande" data-guirlande viewBox="0 0 1200 74" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg>
   <div class="wrap">
-    <h2 class="t">Les demandes affluent. Aide-nous à y répondre.</h2>
-    <p class="chapo" style="margin-left:auto;margin-right:auto">Merci pour eux. Je prie pour toi.</p>
-    <div class="don">
-      <div class="montants" role="group" aria-label="Montant du don">
-        <button type="button" data-m="20">20 €</button>
-        <button type="button" data-m="50" aria-pressed="true">50 €</button>
-        <button type="button" data-m="100">100 €</button>
-        <button type="button" data-m="250">250 €</button>
-      </div>
-      <p class="impact">Avec <b class="v-m">50 €</b>, tu soutiens <b class="v-p">10 personnes</b>.</p>
-      <p class="fisc">Après réduction d’impôt, il te revient à <span class="v-f">17 €</span>.</p>
-      <button class="cta" type="button" data-cta>J’offre un colis bien-être</button>
+    <h2 class="titre rv">Les demandes affluent. Aide-nous à y répondre.</h2>
+    <p class="merci rv">Merci pour eux. Je prie pour toi.</p>
+    <div class="rv"><button class="btn" type="button" data-cta>J’offre un colis · <span class="v-m">50 €</span></button>
       <p class="msg" aria-live="polite"></p>
-    </div>
+      <p class="sous-cta">Ou <a class="lien" href="#don">choisis un autre montant</a></p></div>
+    <p class="signature rv">Yannis<small>Prisons du Cœur</small></p>
   </div>
 </section>
 
 <footer class="pied">Yannis Gautier · Association GAP · Prisons du Cœur · <a href="https://www.yannisgautier.com">yannisgautier.com</a></footer>
+
+<div class="collant" data-collant>
+  <p><b>Un colis pour Noël</b><span class="v-p">10 personnes</span> · <span class="v-m">50 €</span></p>
+  <a class="btn" href="#don">J’offre</a>
+</div>
 
 <script>
 (function(){
   var NIVEAUX = {20:4, 50:10, 100:20, 250:50}; // mêmes rapports que la page Faire un don (5 € = 1 personne)
   var choix = 50;
   var euros = function(v){ var r = Math.round(v * 0.34 * 100) / 100; return (r % 1 ? r.toFixed(2).replace('.', ',') : String(r)) + ' €'; };
+
+  // Points : un point = une personne (50 au maximum)
+  var grille = document.querySelector('[data-points]');
+  for (var i = 0; i < 50; i++) grille.appendChild(document.createElement('i'));
+  var points = grille.querySelectorAll('i');
+
   function afficher(){
     document.querySelectorAll('.montants button').forEach(function(b){ b.setAttribute('aria-pressed', String(+b.dataset.m === choix)); });
     document.querySelectorAll('.v-m').forEach(function(e){ e.textContent = choix + ' €'; });
     document.querySelectorAll('.v-p').forEach(function(e){ e.textContent = NIVEAUX[choix] + ' personnes'; });
     document.querySelectorAll('.v-f').forEach(function(e){ e.textContent = euros(choix); });
+    points.forEach(function(p, k){ setTimeout(function(){ p.classList.toggle('on', k < NIVEAUX[choix]); }, k * 12); });
   }
   document.querySelectorAll('.montants button').forEach(function(b){ b.addEventListener('click', function(){ choix = +b.dataset.m; afficher(); }); });
-  var api = /(^|\.)yannisgautier\.com$/.test(location.hostname) ? '/api/create-donation-checkout' : null; // ailleurs (fichier, aperçu GitHub) : pas de paiement
+
+  // Paiement : uniquement sur yannisgautier.com (ailleurs, c’est un aperçu)
+  var api = /(^|\.)yannisgautier\.com$/.test(location.hostname) ? '/api/create-donation-checkout' : null;
   document.querySelectorAll('[data-cta]').forEach(function(btn){
     btn.addEventListener('click', function(){
       var msg = btn.parentNode.querySelector('.msg');
@@ -207,6 +448,46 @@ footer.pied{padding:40px 0 60px;color:var(--soft);font-size:13px;text-align:cent
         .catch(function(){ btn.disabled = false; msg.textContent = 'Le paiement ne s’ouvre pas pour le moment. Réessaie dans un instant.'; });
     });
   });
+
+  // Guirlandes : des ampoules chaudes sur un fil
+  var NS = 'http://www.w3.org/2000/svg', COUL = ['#ffd58a', '#f28c28', '#fff3d6', '#ffb054'];
+  document.querySelectorAll('[data-guirlande]').forEach(function(svg, n){
+    var y = function(x){ return 18 + 16 * Math.sin(x / 1200 * Math.PI * 6); };
+    var d = 'M0 ' + y(0); for (var x = 10; x <= 1200; x += 10) d += ' L' + x + ' ' + y(x).toFixed(1);
+    var defs = document.createElementNS(NS, 'defs');
+    defs.innerHTML = '<filter id="halo' + n + '" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="5"/></filter>';
+    svg.appendChild(defs);
+    var fil = document.createElementNS(NS, 'path'); fil.setAttribute('d', d); fil.setAttribute('class', 'fil'); svg.appendChild(fil);
+    for (var k = 0; k < 30; k++) {
+      var bx = 20 + k * 40, by = y(bx) + 9, c = COUL[k % COUL.length];
+      var g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'ampoule'); g.style.animationDelay = (-((k * 0.37) % 3.2)).toFixed(2) + 's';
+      g.innerHTML = '<line x1="' + bx + '" y1="' + (by - 9) + '" x2="' + bx + '" y2="' + (by - 3) + '" stroke="#3b3427" stroke-width="2"/>' +
+        '<ellipse cx="' + bx + '" cy="' + (by + 4) + '" rx="9" ry="11" fill="' + c + '" opacity=".55" filter="url(#halo' + n + ')"/>' +
+        '<ellipse cx="' + bx + '" cy="' + (by + 4) + '" rx="4.2" ry="6" fill="' + c + '"/>';
+      svg.appendChild(g);
+    }
+  });
+
+  // Apparitions au défilement + compteurs
+  var compter = function(el){
+    var fin = +el.dataset.compte, t0 = null, D = 1600;
+    var pas = function(t){ if (!t0) t0 = t; var p = Math.min(1, (t - t0) / D), v = Math.round(fin * (1 - Math.pow(1 - p, 3)));
+      el.textContent = v.toLocaleString('fr-FR').replace(/\s/g, ' ') + '+'; if (p < 1) requestAnimationFrame(pas); };
+    requestAnimationFrame(pas);
+  };
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (!e.isIntersecting) return;
+      e.target.classList.add('in'); e.target.querySelectorAll('[data-compte]').forEach(compter); io.unobserve(e.target); }); }, { threshold: .18, rootMargin: '0px 0px -6% 0px' });
+    document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+
+    // Barre collante : visible après l’ouverture, cachée quand le formulaire de don est à l’écran
+    var barre = document.querySelector('[data-collant]'), heroVu = true, donVu = false;
+    var maj = function(){ barre.classList.toggle('vu', !heroVu && !donVu); };
+    new IntersectionObserver(function(es){ heroVu = es[0].isIntersecting; maj(); }, { threshold: .25 }).observe(document.querySelector('.hero'));
+    new IntersectionObserver(function(es){ donVu = es.some(function(e){ return e.isIntersecting; }); maj(); }).observe(document.getElementById('don'));
+  } else {
+    document.querySelectorAll('.rv').forEach(function(el){ el.classList.add('in'); });
+  }
   afficher();
 })();
 </script>
