@@ -40,7 +40,7 @@ a{color:inherit}
 .top span{font-size:13px;color:rgba(244,239,230,.75);letter-spacing:.04em}
 
 /* ---------- Ouverture : la porte s’ouvre ---------- */
-.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
 .hero .photo{position:absolute;inset:0;z-index:-3}
 .hero .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 62%;filter:saturate(.62) contrast(1.06) brightness(.78) sepia(.12);transform:scale(1.08);animation:respire 14s ease-out forwards}
 @keyframes respire{to{transform:scale(1)}}
@@ -153,9 +153,9 @@ a{color:inherit}
 .chiffres-z{background:var(--nuit2);padding:90px 0;position:relative;overflow:hidden}
 .chiffres-z .titre{color:#fff}
 .chiffres-z .chapo-l{color:var(--doux)}
-.chiffres{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;margin:44px 0 0;background:var(--trait);border-radius:22px;overflow:hidden;position:relative}
-.chiffres div{background:var(--nuit2);padding:26px 18px}
-.chiffres b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(34px,8vw,60px);line-height:1;letter-spacing:-.03em;color:var(--lueur);white-space:nowrap}
+.chiffres{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin:44px 0 0;background:var(--trait);border-radius:22px;overflow:hidden;position:relative}
+.chiffres div{background:var(--nuit2);padding:24px 14px;min-width:0}
+.chiffres b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(26px,7.4vw,60px);line-height:1;letter-spacing:-.03em;color:var(--lueur);white-space:nowrap}
 .chiffres span{display:block;margin-top:10px;font-size:15px;color:var(--clair)}
 
 /* Témoignage */
@@ -215,12 +215,26 @@ details a{color:var(--braise-txt);font-weight:600}
 .rv.in{opacity:1;transform:none}
 
 /* ---------- Grands écrans ---------- */
+@media (max-width:380px){
+  body{font-size:17px}
+  .hero h1{font-size:38px}
+  .actions .btn{width:100%;padding:17px 18px;font-size:16px}
+  .recit p{font-size:26px}
+  .pivot .appel{font-size:38px}
+  .don{padding:26px 16px 22px}
+  .montants button{padding:12px 12px}
+  .montants button b{font-size:26px}
+  .titre{font-size:30px}
+  .citation{font-size:28px}
+  .fisc-l div{padding:14px 16px}
+  .collant{left:8px;right:8px;padding-left:16px}
+}
 @media (min-width:720px){
   .wrap{padding:0 36px}
   .hero .contenu{padding-left:36px;padding-right:36px}
   .montants{grid-template-columns:repeat(4,1fr)}
   .dons4{grid-template-columns:1fr 1fr}
-  .chiffres{grid-template-columns:repeat(4,1fr)}
+  .chiffres{grid-template-columns:repeat(4,minmax(0,1fr))}
   .chiffres div{padding:34px 26px}
   .fisc-l{grid-template-columns:1fr 1fr}
 }
@@ -253,7 +267,7 @@ details a{color:var(--braise-txt);font-weight:600}
     <h1 class="entre" style="animation-delay:1.7s">«&nbsp;J’étais en prison, et <em>vous êtes venus</em> vers moi.&nbsp;»</h1>
     <p class="signe entre" style="animation-delay:1.95s">Jésus, Matthieu 25.36</p>
     <div class="actions entre" style="animation-delay:2.15s">
-      <a class="btn" href="#don">J’offre un colis bien-être
+      <a class="btn" href="#don">J’offre un colis <span class="nw">bien-être</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
       <a class="lien" href="#message">Le message de Yannis</a>
     </div>
@@ -267,16 +281,14 @@ details a{color:var(--braise-txt);font-weight:600}
   <div class="wrap etroit">
     <p class="etiquette" id="t-vivent">Aujourd’hui</p>
     <div class="recit">
-      <p class="rv">Des centaines de personnes sont enfermées.</p>
-      <p class="rv"><strong>Des hommes, des femmes, et même des enfants.</strong></p>
-      <p class="rv court">Pas de visite. Pas de cadeau.<br>Parfois, pas de quoi manger à leur faim.</p>
-      <p class="rv"><span class="chaud">Dehors, les rues s’illuminent pour les fêtes.</span></p>
-      <p class="rv">Eux restent laissés pour compte, littéralement privés de tout.</p>
+      <p class="rv"><strong>Hommes, femmes, enfants&nbsp;:</strong> des centaines derrière les barreaux.</p>
+      <p class="rv court">Pas de visite. Pas de cadeau.<br>Parfois, pas assez à manger.</p>
+      <p class="rv"><span class="chaud">Dehors, les rues s’illuminent.</span><br>Eux sont privés de tout.</p>
     </div>
     <div class="pivot rv">
-      <p class="rappel">Ces mots de Jésus, nous voulons nous en souvenir. Et les vivre.<br>En ce moment, plusieurs prisons nous demandent une aide humanitaire.</p>
+      <p class="rappel">Des prisons nous appellent à l’aide.</p>
       <p class="appel">Nous avons <em>besoin de toi.</em></p>
-      <p class="detail">Pour leur offrir un colis bien-être&nbsp;: nourriture, hygiène, réconfort.</p>
+      <p class="detail">Un colis bien-être&nbsp;: nourriture, hygiène, réconfort.</p>
     </div>
   </div>
 </section>
@@ -302,7 +314,7 @@ details a{color:var(--braise-txt);font-weight:600}
           <p>Avec <b class="v-m">50 €</b>, tu soutiens <b class="v-p">10 personnes</b>.</p>
           <p>Après réduction d’impôt, il ne te revient qu’à <span class="v-f">17 €</span>.</p>
         </div>
-        <button class="btn" type="button" data-cta>J’offre un colis bien-être</button>
+        <button class="btn" type="button" data-cta>J’offre un colis <span class="nw">bien-être</span></button>
         <p class="msg" aria-live="polite"></p>
         <ul class="rassure">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Paiement sécurisé par Stripe</li>
