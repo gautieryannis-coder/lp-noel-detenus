@@ -9,7 +9,9 @@
 <meta name="theme-color" content="#0b1018">
 <!-- V3 DESIGN (30/11 soir, Yannis : « la LP doit être plus belle »). Textes = V2 validée (le verset d’abord, sans culpabiliser, colis bien-être).
      Aperçu : GitHub Pages (lp-noel-detenus). Sur le site : /noel-detenus/, paiement par /api/create-donation-checkout (source « noel-detenus »).
-     Le paiement ne s’ouvre QUE sur yannisgautier.com. -->
+     Le paiement ne s’ouvre QUE sur yannisgautier.com.
+     1/12 14 h 30 : SA vidéo V5 posée (video/noel-detenus.mp4, affiche video/noel-detenus-affiche.jpg), bouton de don juste en dessous
+     (la carte de fin dit « Le bouton est juste en dessous »). Aucune mention d’impôts. Copie avant : lp-noel-detenus-V5-avant-video.html. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -139,6 +141,15 @@ a{color:inherit}
 .lecture svg{width:26px;height:26px;margin-left:4px}
 .ecran p{margin:0;font-size:14px;line-height:1.45;color:rgba(244,239,230,.82)}
 .ecran p b{display:block;font-family:var(--serif);font-weight:400;font-style:italic;font-size:22px;color:#fff;margin-bottom:4px}
+.video-col{width:min(100%,320px);margin:0 auto}
+.video-col .telephone{width:100%}
+.ecran.avec-video{padding:0;background:#000}
+.ecran video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;border-radius:26px}
+.sous-video{margin:18px 0 0;text-align:center}
+.sous-video .btn{width:100%}
+.sous-video .msg{min-height:0}
+.btn.appel-fin{animation:appel-fin 1.4s ease-in-out 3}
+@keyframes appel-fin{50%{transform:translateY(-3px);box-shadow:0 0 0 8px rgba(242,140,40,.22),0 16px 36px -10px rgba(242,140,40,.75)}}
 
 /* Ce que ton don devient */
 .dons4{display:grid;gap:14px;margin:40px 0 0}
@@ -327,10 +338,17 @@ details a{color:var(--braise-txt);font-weight:600}
       <h2 class="titre">Mon message pour ce Noël</h2>
       <p class="chapo-l">J’ai connu les barreaux. Une Bible m’y a rejoint. Aujourd’hui, nous y retournons, les mains pleines.</p>
     </div>
-    <div class="telephone rv">
-      <div class="ecran">
-        <div class="lecture"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></div>
-        <p><b>Ta vidéo, ici.</b>Tournée le 1/12. Je la pose dès que tu me l’envoies.</p>
+    <div class="video-col rv">
+      <div class="telephone">
+        <div class="ecran avec-video">
+          <video data-video controls playsinline preload="metadata" poster="video/noel-detenus-affiche.jpg" aria-label="Le message de Yannis pour le Noël des détenus (1 min)">
+            <source src="video/noel-detenus.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+      <div class="sous-video">
+        <button class="btn" type="button" data-cta data-fin-video>J’offre un colis · <span class="v-m">50 €</span></button>
+        <p class="msg" aria-live="polite"></p>
       </div>
     </div>
   </div>
@@ -442,6 +460,17 @@ details a{color:var(--braise-txt);font-weight:600}
     });
   });
 
+  // Vidéo : à la fin (« le bouton est juste en dessous »), le bouton s’anime et vient à l’écran
+  var video = document.querySelector('[data-video]'), btnFin = document.querySelector('[data-fin-video]');
+  if (video && btnFin) {
+    video.addEventListener('play', function(){ btnFin.classList.remove('appel-fin'); });
+    video.addEventListener('ended', function(){
+      btnFin.classList.remove('appel-fin'); void btnFin.offsetWidth; btnFin.classList.add('appel-fin');
+      var r = btnFin.getBoundingClientRect();
+      if (r.bottom > window.innerHeight) btnFin.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  }
+
   // Guirlandes : des ampoules chaudes sur un fil
   var NS = 'http://www.w3.org/2000/svg', COUL = ['#ffd58a', '#f28c28', '#fff3d6', '#ffb054'];
   document.querySelectorAll('[data-guirlande]').forEach(function(svg, n){
@@ -480,6 +509,7 @@ details a{color:var(--braise-txt);font-weight:600}
     var vus = new Set();
     var oDon = new IntersectionObserver(function(es){ es.forEach(function(e){ e.isIntersecting ? vus.add(e.target) : vus.delete(e.target); }); donVu = vus.size > 0; maj(); });
     oDon.observe(document.getElementById('don')); oDon.observe(document.querySelector('.fin'));
+    if (document.querySelector('.video-col')) oDon.observe(document.querySelector('.video-col')); // la barre ne cache pas la vidéo ni son bouton
   } else {
     document.querySelectorAll('.rv').forEach(function(el){ el.classList.add('in'); });
   }
