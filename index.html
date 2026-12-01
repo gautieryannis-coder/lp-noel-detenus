@@ -235,7 +235,8 @@ details a{color:var(--braise-txt);font-weight:600}
   .montants{grid-template-columns:repeat(4,1fr)}
   .dons4{grid-template-columns:1fr 1fr}
   .chiffres{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .chiffres div{padding:34px 26px}
+  .chiffres div{padding:30px 20px}
+  .chiffres b{font-size:clamp(26px,3.6vw,52px)}
   .fisc-l{grid-template-columns:1fr 1fr}
 }
 @media (min-width:960px){
@@ -246,6 +247,13 @@ details a{color:var(--braise-txt);font-weight:600}
   .temoin{grid-template-columns:.9fr 1.1fr;gap:70px}
   .collant{display:none}
   .pied{padding-bottom:28px}
+}
+@media (orientation:landscape) and (max-height:520px){
+  .hero .contenu{padding-top:70px;padding-bottom:34px}
+  .hero h1{font-size:clamp(32px,5.6vw,52px);max-width:22ch}
+  .pastille{margin-bottom:12px}
+  .signe{margin-top:12px}
+  .actions{margin-top:18px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}
