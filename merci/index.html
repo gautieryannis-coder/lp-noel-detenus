@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Merci — Noël des détenus</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b1018">
+<!-- Page de retour après un don « Noël des détenus » (1/12/2026). Stripe y renvoie le donateur (source « noel-detenus »).
+     Aucune mention d’impôts (Yannis, 1/12). Se publie avec la page /noel-detenus/, jamais seule. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--nuit:#0b1018;--clair:#f4efe6;--doux:#a7b0bc;--braise:#f28c28;--braise2:#ffb054;--lueur:#ffd58a;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;--sans:"Figtree",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--nuit);color:var(--clair);font-family:var(--sans);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(70% 45% at 50% 18%,rgba(255,196,110,.22),transparent 70%)}
+main{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;max-width:640px;margin:0 auto;padding:64px 20px calc(48px + env(safe-area-inset-bottom))}
+.marque{font-weight:700;letter-spacing:.18em;font-size:12.5px;margin:0 0 40px;color:rgba(244,239,230,.75)}
+.etoile{width:56px;height:56px;margin:0 0 26px;color:var(--lueur);filter:drop-shadow(0 0 18px rgba(255,196,110,.55))}
+h1{font-family:var(--serif);font-weight:400;font-style:italic;font-variation-settings:"opsz" 144;font-size:clamp(40px,9vw,68px);line-height:1.04;letter-spacing:-.02em;margin:0 0 22px;color:#fffaf1;text-wrap:balance}
+h1 em{color:var(--braise2)}
+p{margin:0 0 16px;font-size:19px;max-width:34ch}
+.doux{color:var(--doux);font-size:17px}
+.signe{font-family:var(--serif);font-style:italic;font-size:26px;color:#fff;margin:28px 0 36px}
+.signe small{display:block;font-family:var(--sans);font-style:normal;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--doux);margin-top:4px}
+.actions{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center}
+.btn{appearance:none;border:0;cursor:pointer;font:inherit;font-weight:700;font-size:17px;text-decoration:none;display:inline-flex;align-items:center;gap:10px;
+  background:var(--braise);color:#1a0f05;padding:17px 26px;border-radius:999px;box-shadow:0 10px 30px -8px rgba(242,140,40,.65)}
+.btn:hover{background:var(--braise2)}
+.btn svg{width:18px;height:18px}
+.lien{color:rgba(244,239,230,.85);font-weight:600;font-size:16px;text-decoration:none;border-bottom:1px solid rgba(244,239,230,.35);padding-bottom:2px}
+.btn:focus-visible,.lien:focus-visible{outline:3px solid var(--lueur);outline-offset:3px}
+.msg{min-height:22px;margin:12px 0 0;font-size:14.5px;color:var(--lueur)}
+@media (max-width:380px){.actions .btn{width:100%;justify-content:center}}
+</style>
+</head>
+<body>
+<main>
+  <p class="marque">YANNIS GAUTIER · PRISONS DU CŒUR</p>
+  <svg class="etoile" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 6.9H22l-6 4.4 2.3 7L12 16l-6.3 4.3 2.3-7-6-4.4h7.6z"/></svg>
+  <h1>Merci. Ton colis <em>partira pour Noël.</em></h1>
+  <p>Ton don est bien reçu. Avec Prisons du Cœur, il devient nourriture, hygiène et réconfort.</p>
+  <p class="doux">Derrière les barreaux, quelqu’un saura qu’il n’a pas été oublié.</p>
+  <p class="signe">Je prie pour toi.<small>Yannis</small></p>
+  <div class="actions">
+    <button class="btn" type="button" data-partage>Partager la page
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v14"/></svg></button>
+    <a class="lien" href="https://www.yannisgautier.com/">Aller sur yannisgautier.com</a>
+  </div>
+  <p class="msg" aria-live="polite"></p>
+</main>
+<script>
+(function(){
+  var lien = 'https://www.yannisgautier.com/noel-detenus/';
+  var btn = document.querySelector('[data-partage]'), msg = document.querySelector('.msg');
+  btn.addEventListener('click', function(){
+    var donnees = { title: 'Noël des détenus', text: 'Pour Noël, offre un colis bien-être à des détenus.', url: lien };
+    if (navigator.share) { navigator.share(donnees).catch(function(){}); return; }
+    if (navigator.clipboard) { navigator.clipboard.writeText(lien).then(function(){ msg.textContent = 'Lien copié. Tu peux le coller dans un message.'; }, function(){ msg.textContent = lien; }); }
+    else msg.textContent = lien;
+  });
+})();
+</script>
+</body>
+</html>
