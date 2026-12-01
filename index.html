@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Noël des détenus — Prisons du Cœur</title>
-<meta name="description" content="Des prisons nous demandent une aide humanitaire. Pour Noël, offre un colis bien-être à des détenus. Reçu fiscal : 66 % de réduction d’impôt.">
+<meta name="description" content="Des prisons nous demandent une aide humanitaire. Pour Noël, offre un colis bien-être à des détenus.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0b1018">
 <!-- V3 DESIGN (30/11 soir, Yannis : « la LP doit être plus belle »). Textes = V2 validée (le verset d’abord, sans culpabiliser, colis bien-être).
@@ -27,7 +27,7 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--nuit);color:var(--clair);font-family:var(--sans);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{display:block;max-width:100%}
 a{color:inherit}
-.nw,.v-m,.v-p,.v-f{white-space:nowrap}
+.nw,.v-m,.v-p{white-space:nowrap}
 .wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
 .etroit{max-width:760px}
 .grain{position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.07;mix-blend-mode:overlay;
@@ -117,7 +117,6 @@ a{color:inherit}
 .resume p{margin:0}
 .resume p+p{margin-top:4px;color:var(--encre2);font-size:15.5px}
 .resume b{font-weight:700}
-.resume .v-f{font-weight:700;color:var(--braise-txt)}
 .don .btn{width:100%;margin:16px 0 0;font-size:18px;padding:20px 24px}
 .msg{min-height:22px;margin:10px 0 0;font-size:14.5px;color:var(--braise-txt);text-align:center}
 .fin .msg{color:var(--lueur)}
@@ -168,18 +167,10 @@ a{color:inherit}
 .verset{margin:34px 0 0;padding:20px 0 0;border-top:1px solid var(--trait-c);font-size:17px;color:var(--encre2)}
 .verset em{display:block;font-style:normal;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-top:6px;color:var(--braise-txt)}
 
-/* Impôts */
-.fisc-l{display:grid;gap:10px;margin:36px 0 0}
-.fisc-l div{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;background:var(--papier);border-radius:16px;padding:16px 20px}
-.fisc-l p{margin:0}
-.fisc-l .a{font-size:16px;color:var(--encre2)}
-.fisc-l .a b{font-family:var(--serif);font-size:24px;color:var(--encre);font-weight:600;margin-right:8px}
-.fisc-l .r{text-align:right;font-size:13px;color:var(--encre2)}
-.fisc-l .r b{display:block;font-family:var(--serif);font-size:26px;color:var(--braise-txt);font-weight:600;line-height:1.1}
 .note{margin:16px 0 0;font-size:14.5px;color:var(--encre2)}
 
 /* Questions */
-.faq{margin:64px 0 0;border-top:1px solid var(--trait-c)}
+.faq{margin:0;border-top:1px solid var(--trait-c)}
 .faq .titre{font-size:clamp(28px,5vw,40px);margin:30px 0 6px}
 details{border-bottom:1px solid var(--trait-c)}
 summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 2px;font-weight:600;font-size:18px}
@@ -226,7 +217,6 @@ details a{color:var(--braise-txt);font-weight:600}
   .montants button b{font-size:26px}
   .titre{font-size:30px}
   .citation{font-size:28px}
-  .fisc-l div{padding:14px 16px}
   .collant{left:8px;right:8px;padding-left:16px}
 }
 @media (min-width:720px){
@@ -237,7 +227,6 @@ details a{color:var(--braise-txt);font-weight:600}
   .chiffres{grid-template-columns:repeat(4,minmax(0,1fr))}
   .chiffres div{padding:30px 20px}
   .chiffres b{font-size:clamp(26px,3.6vw,52px)}
-  .fisc-l{grid-template-columns:1fr 1fr}
 }
 @media (min-width:960px){
   .hero .contenu{padding-bottom:84px}
@@ -279,7 +268,7 @@ details a{color:var(--braise-txt);font-weight:600}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
       <a class="lien" href="#message">Le message de Yannis</a>
     </div>
-    <p class="sous-cta entre" style="animation-delay:2.3s"><b>50 € soulagent 10 personnes</b> · environ 17 € après impôts</p>
+    <p class="sous-cta entre" style="animation-delay:2.3s"><b>50 € soulagent 10 personnes</b></p>
   </div>
   <p class="legende">Prisons du Cœur, sur le terrain</p>
 </header>
@@ -320,14 +309,11 @@ details a{color:var(--braise-txt);font-weight:600}
         </div>
         <div class="resume" aria-live="polite">
           <p>Avec <b class="v-m">50 €</b>, tu soutiens <b class="v-p">10 personnes</b>.</p>
-          <p>Après réduction d’impôt, il ne te revient qu’à <span class="v-f">17 €</span>.</p>
         </div>
         <button class="btn" type="button" data-cta>J’offre un colis <span class="nw">bien-être</span></button>
         <p class="msg" aria-live="polite"></p>
         <ul class="rassure">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Paiement sécurisé par Stripe</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>Reçu fiscal par mail</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5"/><circle cx="7" cy="7" r="2.2"/><circle cx="17" cy="17" r="2.2"/></svg>66 % déductibles</li>
         </ul>
       </div>
     </div>
@@ -394,22 +380,11 @@ details a{color:var(--braise-txt);font-weight:600}
   </div>
 </section>
 
-<section class="clair" style="padding-top:0" aria-labelledby="t-fisc">
+<section class="clair" style="padding-top:0" aria-labelledby="t-faq">
   <div class="wrap">
-    <p class="etiquette rv">Avant le 31 décembre</p>
-    <h2 class="titre rv" id="t-fisc">Ton don compte aussi pour tes impôts 2026.</h2>
-    <p class="chapo-l rv">En France, ton don ouvre droit à une réduction d’impôt de 66&nbsp;%, dans la limite de 20&nbsp;% de ton revenu imposable.</p>
-    <div class="fisc-l">
-      <div class="rv"><p class="a"><b>20 €</b>4 personnes</p><p class="r">te revient à<b>6,80 €</b></p></div>
-      <div class="rv"><p class="a"><b>50 €</b>10 personnes</p><p class="r">te revient à<b>17 €</b></p></div>
-      <div class="rv"><p class="a"><b>100 €</b>20 personnes</p><p class="r">te revient à<b>34 €</b></p></div>
-      <div class="rv"><p class="a"><b>250 €</b>50 personnes</p><p class="r">te revient à<b>85 €</b></p></div>
-    </div>
-
     <div class="faq rv">
-      <h2 class="titre">Tes questions</h2>
+      <h2 class="titre" id="t-faq">Tes questions</h2>
       <details><summary>Où va mon don ?</summary><p>À l’Association GAP, pour les actions Prisons du Cœur&nbsp;: Bibles et livres offerts, colis, visites et soutien aux aumôneries.</p></details>
-      <details><summary>Vais-je recevoir un reçu fiscal ?</summary><p>Oui. Pour un paiement par carte, il t’est envoyé par mail.</p></details>
       <details><summary>Puis-je donner chaque mois ?</summary><p>Oui. Le don mensuel se choisit sur la page <a href="https://www.yannisgautier.com/faire-un-don/">Faire un don</a>.</p></details>
       <details><summary>Le paiement est-il sécurisé ?</summary><p>Oui. Le paiement passe par Stripe. Tes données bancaires ne passent jamais par notre site.</p></details>
     </div>
@@ -439,7 +414,6 @@ details a{color:var(--braise-txt);font-weight:600}
 (function(){
   var NIVEAUX = {20:4, 50:10, 100:20, 250:50}; // mêmes rapports que la page Faire un don (5 € = 1 personne)
   var choix = 50;
-  var euros = function(v){ var r = Math.round(v * 0.34 * 100) / 100; return (r % 1 ? r.toFixed(2).replace('.', ',') : String(r)) + ' €'; };
 
   // Points : un point = une personne (50 au maximum)
   var grille = document.querySelector('[data-points]');
@@ -450,7 +424,6 @@ details a{color:var(--braise-txt);font-weight:600}
     document.querySelectorAll('.montants button').forEach(function(b){ b.setAttribute('aria-pressed', String(+b.dataset.m === choix)); });
     document.querySelectorAll('.v-m').forEach(function(e){ e.textContent = choix + ' €'; });
     document.querySelectorAll('.v-p').forEach(function(e){ e.textContent = NIVEAUX[choix] + ' personnes'; });
-    document.querySelectorAll('.v-f').forEach(function(e){ e.textContent = euros(choix); });
     points.forEach(function(p, k){ setTimeout(function(){ p.classList.toggle('on', k < NIVEAUX[choix]); }, k * 12); });
   }
   document.querySelectorAll('.montants button').forEach(function(b){ b.addEventListener('click', function(){ choix = +b.dataset.m; afficher(); }); });
